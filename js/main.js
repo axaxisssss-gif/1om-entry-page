@@ -55,7 +55,11 @@
 
   /* The source loop is deliberately slowed so the light feels environmental,
      not like a five-second background clip. The still remains underneath. */
-  if (heroVideo && !reduced) {
+  /* Deliberately NOT gated on prefers-reduced-motion: with Reduce Motion
+     on (a system-wide phone setting) this used to skip playback entirely
+     in every browser, and the client wants the ambient loop always on.
+     The entrance animations below still respect the setting. */
+  if (heroVideo) {
     function showVideo() {
       ambientScene.classList.add('is-video-ready');
     }

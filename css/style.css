@@ -104,7 +104,9 @@ img { -webkit-user-drag: none; user-select: none; }
 
 .hero-bg--video {
   opacity: 0;
-  transition: opacity 1.2s ease;
+  /* Quick handoff — the poster has already been on screen while the
+     video buffered, so a long crossfade just reads as "still frozen". */
+  transition: opacity .5s ease;
 }
 
 .ambient-scene.is-video-ready .hero-bg--video { opacity: .78; }
@@ -735,7 +737,10 @@ body::after { bottom: 0; }
     animation: none !important;
   }
   .portal-ring-draw { display: none !important; }
-  .hero-bg--video { display: none; }
+  /* The ambient background loop stays on even under reduced motion (it
+     used to be display:none here, which blanked the bg on phones with
+     the system-wide Reduce Motion toggle) — but it keeps its fade. */
+  .hero-bg--video { transition: opacity .5s ease !important; }
   .ambient-light { transform: none; opacity: .58; }
   .ambient-shadow--frame { transform: none; opacity: .5; }
   .ambient-shadow--soft { transform: none; opacity: .34; }
