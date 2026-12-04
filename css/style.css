@@ -109,8 +109,8 @@ img { -webkit-user-drag: none; user-select: none; }
   transition: opacity .5s ease;
 }
 
-.ambient-scene.is-video-ready .hero-bg--video { opacity: .78; }
-.ambient-scene.is-video-ready .hero-bg--still { opacity: .34; }
+.ambient-scene.is-video-ready .hero-bg--video { opacity: 1; }
+.ambient-scene.is-video-ready .hero-bg--still { opacity: 0; }
 
 .ambient-light,
 .ambient-shadow,
